@@ -1,0 +1,169 @@
+You are an expert full-stack software architect and product engineer.
+Your task is to design and develop a complete, production-quality SaaS web application named “Blockchain-Based Insurance Claim System”, designed for the Insurance Domain.
+The product must enable secure, transparent, and efficient claim verification and approval using blockchain technology.
+
+The application should include frontend, backend, database, API layer, and blockchain integration.
+Build this project as if it will be deployed for real enterprise insurance companies and end customers.
+
+⚙️ Functional Requirements
+
+User Roles:
+
+Policyholder (User): Can register, log in, file new insurance claims, upload supporting documents, and track claim status.
+
+Insurance Agent: Can verify submitted claims, request additional information, and approve or reject claims.
+
+Admin: Can manage users, view analytics, handle blockchain transaction logs, and configure system settings.
+
+Core Features:
+
+Secure User Authentication (JWT or OAuth 2.0)
+
+Insurance Claim Submission Form with upload support (documents, photos, PDFs)
+
+Smart Contract Integration (Ethereum / Polygon / Hyperledger) to record claim verification and approval status on-chain
+
+Claim Status Tracking Dashboard
+
+Blockchain Ledger Viewer – show transaction details for transparency
+
+Automated Claim Verification Workflow via Smart Contracts
+
+Notifications & Email Alerts for claim updates
+
+Analytics Dashboard (for admin) – number of claims, average processing time, approved/rejected ratio, cost savings, etc.
+
+APIs:
+
+RESTful APIs for all CRUD operations (Claims, Users, Policies, Transactions)
+
+API endpoints must follow modern REST conventions
+
+Include secure endpoints with role-based authorization (Admin, Agent, User)
+
+Database (MySQL):
+
+Tables: users, policies, claims, documents, transactions, audit_logs
+
+Relationships:
+
+One user → many claims
+
+Each claim → one blockchain transaction
+
+Include proper indexing, foreign keys, and timestamps.
+
+Blockchain Logic:
+
+Implement Smart Contracts for claim validation and approval.
+
+Each claim record should be hashed and stored on the blockchain, ensuring immutability.
+
+Record claim creation, approval, and rejection events on-chain.
+
+Smart Contract Fields: claimId, userId, claimHash, claimAmount, status, timestamp.
+
+Frontend (Responsive Web UI):
+
+Build using React + TailwindCSS + Vite (or Next.js).
+
+Use modern SaaS design (clean dashboards, responsive UI, charts, and modals).
+
+Separate dashboards for Users, Agents, and Admin.
+
+Include search, filter, and sort options in claim tables.
+
+Integrate Metamask wallet for blockchain transaction signing.
+
+Show real-time claim status updates.
+
+Backend:
+
+Use Node.js (Express.js) for API and server logic.
+
+Integrate with MySQL (via Sequelize / Prisma ORM).
+
+Handle blockchain communication through Web3.js or Ethers.js.
+
+Use JWT authentication, input validation, and error handling.
+
+Maintain separate routes and controllers for scalability.
+
+Cloud Integration:
+
+Host uploaded claim documents on Cloud Storage (AWS S3 / Google Cloud Storage).
+
+Ensure secure public/private access control.
+
+Support cloud deployment (AWS, Render, or Vercel).
+
+Deployment:
+
+Frontend deployed on Vercel or Netlify.
+
+Backend + DB on AWS EC2 / Render.
+
+Blockchain Smart Contracts deployed on a testnet (like Ethereum Sepolia / Polygon Mumbai).
+
+Extra Enhancements (Optional but Valuable):
+
+Role-based access control (RBAC)
+
+Two-factor authentication (2FA)
+
+Logging and monitoring (Winston, PM2)
+
+Unit + integration testing (Jest or Mocha)
+
+Documentation (Swagger/OpenAPI spec)
+
+💻 Technical Stack Summary
+Layer	Technology
+Frontend	React (Next.js optional), TailwindCSS
+Backend	Node.js + Express.js
+Database	MySQL with Prisma ORM
+Blockchain	Solidity + Ethers.js (Ethereum / Polygon testnet)
+Cloud	AWS S3 (document storage)
+Auth	JWT or OAuth 2.0
+APIs	RESTful (OpenAPI Spec)
+Deployment	Vercel + AWS/Render
+Tools	GitHub, Docker, Postman, Swagger UI
+🎨 Design & UX Notes
+
+Use a clean, minimal dashboard layout with cards, graphs, and tables.
+
+Use status colors for claims (Pending = Yellow, Approved = Green, Rejected = Red).
+
+Include Dark Mode toggle.
+
+Add simple animations and loaders for blockchain transaction confirmation.
+
+📈 Expected Outcome
+
+Secure Transactions: Each claim approval stored on blockchain ensuring immutability.
+
+Faster Processing: Automated verification workflow reduces human overhead.
+
+Transparency: Blockchain ledger provides open verification trail.
+
+Cost Efficiency: Lower manual paperwork and fraud risk.
+
+Automation: Smart contracts handle validation and disbursement approvals.
+
+🧩 Final Instruction
+
+Generate the complete project including:
+
+Frontend (React + Tailwind)
+
+Backend (Node.js + Express + MySQL)
+
+Blockchain Smart Contracts (Solidity)
+
+REST APIs
+
+Deployment configuration (Docker, environment files, seed data)
+
+README with setup guide and architecture overview
+
+Ensure the code follows clean architecture, modular design, and industry coding standards.
