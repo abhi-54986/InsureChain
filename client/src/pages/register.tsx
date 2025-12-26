@@ -16,6 +16,7 @@ const registerSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
   fullName: z.string().min(2, "Full name is required"),
+  role: z.enum(["policyholder", "agent", "admin"]),
   phoneNumber: z.string().optional(),
 });
 
@@ -33,6 +34,7 @@ export default function Register() {
       email: "",
       password: "",
       fullName: "",
+      role: "policyholder",
       phoneNumber: "",
     },
   });
@@ -114,6 +116,23 @@ export default function Register() {
                 {form.formState.errors.email && (
                   <p className="text-sm text-destructive">{form.formState.errors.email.message}</p>
                 )}
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="role">Account Type</Label>
+                <Select
+                  onValueChange={(value) => form.setValue("role", value as any)}
+                  defaultValue={form.getValues("role")}
+                >
+                  <SelectTrigger id="role" data-testid="select-role">
+                    <SelectValue placeholder="Select account type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="policyholder">Policyholder</SelectItem>
+                    <SelectItem value="agent">Agent</SelectItem>
+                    <SelectItem value="admin">Administrator</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="space-y-2">

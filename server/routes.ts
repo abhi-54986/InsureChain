@@ -26,9 +26,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Authentication Routes
   app.post("/api/auth/register", async (req, res) => {
     try {
-      // Public registration schema - no role required
-      const publicRegisterSchema = insertUserSchema.omit({ role: true });
-      const validatedData = publicRegisterSchema.parse(req.body);
+      // Validate full user data including role
+      const validatedData = insertUserSchema.parse(req.body);
       
       // Check if user already exists
       const existingUser = await storage.getUserByEmail(validatedData.email);
@@ -36,11 +35,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Email already registered" });
       }
 
-      // Security: Force policyholder role for public registration
-      // Only admins can create agent/admin accounts via separate endpoint
       const userData = {
         ...validatedData,
-        role: "policyholder" as const,
       };
 
       // Hash password
