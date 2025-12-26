@@ -199,7 +199,7 @@ function Router() {
 
       {/* Default redirect */}
       <Route path="/">
-        <Redirect to="/login" />
+        <Redirect to="/register" />
       </Route>
 
       {/* Fallback to 404 */}
