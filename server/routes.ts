@@ -122,7 +122,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin-only endpoint to create privileged users (agent/admin)
-  app.post("/api/users", authenticateToken, authorizeRoles("admin"), async (req, res) => {
+  app.post("/api/users", authenticateToken, authorizeRoles("admin"), async (req: AuthRequest, res) => {
     try {
       const validatedData = insertUserSchema.parse(req.body);
       
