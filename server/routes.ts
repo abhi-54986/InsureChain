@@ -6,7 +6,7 @@ import path from "path";
 import { storage } from "./storage";
 import { hashPassword, comparePassword, generateToken, authenticateToken, authorizeRoles, type AuthRequest } from "./auth";
 import { blockchainService } from "./blockchain";
-import { insertUserSchema, insertClaimSchema } from "@shared/schema";
+import { insertUserSchema, insertClaimSchema } from "../shared/schema";
 
 // Configure multer for file uploads
 const upload = multer({
