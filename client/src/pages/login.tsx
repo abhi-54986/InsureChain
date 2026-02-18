@@ -132,13 +132,6 @@ export default function Login() {
             </div>
           </CardContent>
         </Card>
-
-        <div className="text-center text-sm text-muted-foreground">
-          <p>Demo credentials:</p>
-          <p className="mt-1">Admin: admin@example.com / admin123</p>
-          <p>Agent: agent@example.com / agent123</p>
-          <p>User: user@example.com / user123</p>
-        </div>
       </div>
     </div>
   );
